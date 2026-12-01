@@ -1,9 +1,10 @@
 ///|
+#derive(Eq)
 pub(all) enum Path {
   Root
   Key(Path, String)
-  Index(Path, Int)
-} derive(Eq)
+  Index(Path, Int32)
+}
 
 ///|
 pub suberror DecodeError {
