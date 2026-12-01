@@ -1,25 +1,30 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "moonbitlang/json_deriving"
 
-// Values
-pub fn[T : Decode] decode(Json, path? : Path) -> T raise DecodeError
+import {
+  "moonbitlang/core/json",
+}
 
-pub fn[T] fail(Path, Json) -> T raise DecodeError
+// Values
+pub fn[T : Decode] decode(@json.Json, path? : Path) -> T raise DecodeError
+
+pub fn[T] fail(Path, @json.Json) -> T raise DecodeError
 
 // Errors
 pub suberror DecodeError {
-  DecodeError((Path, Json))
+  DecodeError((Path, @json.Json))
 }
 pub fn DecodeError::output(Self, &Logger) -> Unit
 pub fn DecodeError::to_string(Self) -> String
 pub impl Show for DecodeError
 
 // Types and methods
+#derive(Eq)
 pub(all) enum Path {
   Root
   Key(Path, String)
-  Index(Path, Int)
-} derive(Eq)
+  Index(Path, Int32)
+}
 pub fn Path::equal(Self, Self) -> Bool
 pub fn Path::not_equal(Self, Self) -> Bool
 pub fn Path::output(Self, &Logger) -> Unit
@@ -30,34 +35,34 @@ pub impl Show for Path
 
 // Traits
 pub(open) trait Decode {
-  fn decode(Json, Path) -> Self raise DecodeError
+  fn decode(@json.Json, Path) -> Self raise DecodeError
 }
 pub impl Decode for Bool
-pub impl Decode for Int
+pub impl Decode for Int32
 pub impl Decode for Int16
 pub impl Decode for Int64
-pub impl Decode for UInt
+pub impl Decode for UInt32
 pub impl Decode for UInt64
 pub impl Decode for Float
 pub impl Decode for Double
 pub impl Decode for String
 pub impl[T : Decode] Decode for T?
-pub impl[T : Decode, E : Decode] Decode for Result[T, E]
 pub impl[T : Decode] Decode for Array[T]
+pub impl[T : Decode, E : Decode] Decode for Result[T, E]
 
 pub(open) trait Encode {
   #as_free_fn
-  fn encode(Self) -> Json
+  fn encode(Self) -> @json.Json
 }
 pub impl Encode for Bool
-pub impl Encode for Int
+pub impl Encode for Int32
 pub impl Encode for Int16
 pub impl Encode for Int64
-pub impl Encode for UInt
+pub impl Encode for UInt32
 pub impl Encode for UInt64
 pub impl Encode for Float
 pub impl Encode for Double
 pub impl Encode for String
 pub impl[T : Encode] Encode for T?
-pub impl[T : Encode, E : Encode] Encode for Result[T, E]
 pub impl[T : Encode] Encode for Array[T]
+pub impl[T : Encode, E : Encode] Encode for Result[T, E]
