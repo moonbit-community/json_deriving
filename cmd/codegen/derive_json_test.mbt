@@ -139,7 +139,8 @@ test {
 }
 
 ///|
-test "panic - invalid T with default" {
+#panic
+test "- invalid T with default" {
   let source =
     #|#json.derive
     #|struct Pos {
@@ -151,7 +152,8 @@ test "panic - invalid T with default" {
 }
 
 ///|
-test "panic - invalid nested option" {
+#panic
+test "- invalid nested option" {
   let source =
     #|#json.derive
     #|struct Pos {
